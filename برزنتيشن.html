@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عرض تقديمي - AS Auto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-red: #FF0000;
+            --dark-red: #cc0000;
+            --white: #FFFFFF;
+            --black: #000000;
+            --light-gray: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            color: var(--black);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Scroll to Top Button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(255, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            z-index: 9999;
+        }
+
+        .scroll-to-top.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-to-top:hover {
+            background: var(--dark-red);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.6);
+        }
+
+        .scroll-to-top:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 768px) {
+            .scroll-to-top {
+                bottom: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Header with Fixed Background Image */
+        .presentation-header {
+            background: linear-gradient(135deg, rgba(255,0,0,0.85) 0%, rgba(204,0,0,0.85) 100%),
+                        url('./img/ASauto.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .presentation-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .logo-section {
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-section img {
+            max-width: 200px;
+            height: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        .presentation-header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .presentation-header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Navigation - Smaller Boxes */
+        .toc {
+            background: var(--white);
+            padding: 30px 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .toc h2 {
+            text-align: center;
+            color: var(--primary-red);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .toc-item {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: var(--white);
+            padding: 15px 10px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(255,0,0,0.2);
+        }
+
+        .toc-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255,0,0,0.3);
+        }
+
+        .toc-item i {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .toc-item h3 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* Sections */
+        .section {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            margin-bottom: 35px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary-red);
+            border-radius: 2px;
+        }
+
+        .content-box {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            border-right: 4px solid var(--primary-red);
+        }
+
+        .content-box h3 {
+            color: var(--primary-red);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-box h3 i {
+            color: var(--primary-red);
+        }
+
+        .content-box p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .features-list li {
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: var(--light-gray);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .features-list li:hover {
+            background: #ffe6e6;
+            transform: translateX(-5px);
+        }
+
+        .features-list i {
+            color: var(--primary-red);
+            font-size: 1.1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(255,0,0,0.3);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .stat-card h4 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .section-showcase {
+            background: var(--light-gray);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .section-showcase h4 {
+            color: var(--primary-red);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-showcase ul {
+            list-style: none;
+            padding-right: 20px;
+        }
+
+        .section-showcase li {
+            margin: 8px 0;
+            padding-right: 20px;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .section-showcase li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--primary-red);
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: var(--white);
+            margin: 12px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--dark-red);
+        }
+
+        .faq-answer {
+            padding: 20px 25px;
+            display: none;
+            font-size: 1rem;
+            line-height: 1.9;
+            border-top: 3px solid var(--primary-red);
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question i:last-child {
+            transform: rotate(180deg);
+        }
+
+        /* Footer */
+        .presentation-footer {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: var(--white);
+            padding: 35px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .presentation-footer h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .presentation-footer p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.3rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .toc-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .presentation-header {
+                min-height: 300px;
+                padding: 40px 15px;
+            }
+
+            .presentation-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .presentation-header p {
+                font-size: 1rem;
+            }
+
+            .toc-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .toc-item {
+                padding: 12px 8px;
+            }
+
+            .toc-item i {
+                font-size: 1.5rem;
+            }
+
+            .toc-item h3 {
+                font-size: 0.8rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .content-box {
+                padding: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toc-item {
+                padding: 10px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-align: right;
+            }
+
+            .toc-item i {
+                font-size: 1.3rem;
+                margin-bottom: 0;
+                flex-shrink: 0;
+            }
+
+            .toc-item h3 {
+                font-size: 0.85rem;
+                line-height: 1.4;
+            }
+
+            .presentation-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .section {
+                padding: 30px 15px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .toc, .presentation-footer, .scroll-to-top {
+                display: none;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()" title="العودة للأعلى">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Header -->
+    <header class="presentation-header">
+        <div class="logo-section">
+            <img src="./img/لوجو-removebg-preview.png" alt="AS Auto Logo">
+        </div>
+        <h1>عرض تقديمي لمشروع الموقع الإلكتروني</h1>
+        <p>معرض الشيخ علي - AS Auto لشاحنات النقل</p>
+        <p style="margin-top: 20px; font-size: 1.1rem;">تاريخ العرض: <span id="currentDate"></span></p>
+    </header>
+
+    <!-- Table of Contents -->
+    <nav class="toc">
+        <h2><i class="fas fa-list"></i> محتوي العرض</h2>
+        <div class="toc-grid">
+            <div class="toc-item" onclick="scrollToSection('intro')">
+                <i class="fas fa-info-circle"></i>
+                <h3>مقدمة عن المشروع</h3>
+            </div>
+            <div class="toc-item" onclick="scrollToSection('features')">
+                <i class="fas fa-star"></i>
+                <h3>المميزات الرئيسية</h3>
+            </div>
+            <div class="toc-item" onclick="scrollToSection('sections')">
+                <i class="fas fa-layer-group"></i>
+                <h3>الأقسام التفصيلية</h3>
+            </div>
+            <div class="toc-item" onclick="scrollToSection('benefits')">
+                <i class="fas fa-chart-line"></i>
+                <h3>الفوائد للعميل</h3>
+            </div>
+            <div class="toc-item" onclick="scrollToSection('faq')">
+                <i class="fas fa-question-circle"></i>
+                <h3>الأسئلة الشائعة</h3>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Introduction -->
+    <section id="intro" class="section">
+        <h2 class="section-title">
+            <i class="fas fa-info-circle"></i>
+            مقدمة عن المشروع
+        </h2>
+        
+        <div class="content-box">
+            <h3><i class="fas fa-bullseye"></i> الهدف من المشروع</h3>
+            <p>
+                تم تصميم وتطوير موقع إلكتروني احترافي متكامل لمعرض الشيخ علي (AS Auto) ليكون الواجهة الرقمية الرائدة 
+                في مجال بيع شاحنات النقل في مصر والشرق الأوسط.
+            </p>
+            <p>
+                يهدف الموقع إلى تسهيل عملية البحث والشراء للعملاء، وعرض المخزون بشكل احترافي، 
+                وتوفير كافة المعلومات والخدمات التي يحتاجها العميل في مكان واحد.
+            </p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h4>+5000</h4>
+                <p>عميل سعيد</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-alt"></i>
+                <h4>+20</h4>
+                <p>سنة خبرة</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-truck"></i>
+                <h4>+100</h4>
+                <p>شاحنة متاحة</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-award"></i>
+                <h4>100%</h4>
+                <p>رضا العملاء</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Features -->
+    <section id="features" class="section">
+        <h2 class="section-title">
+            <i class="fas fa-star"></i>
+            المميزات الرئيسية للموقع
+        </h2>
+
+        <div class="content-box">
+            <h3><i class="fas fa-mobile-alt"></i> التصميم المتجاوب</h3>
+            <ul class="features-list">
+                <li><i class="fas fa-check-circle"></i> يعمل بكفاءة على جميع الأجهزة (موبايل - تابلت - ديسكتوب)</li>
+                <li><i class="fas fa-check-circle"></i> تجربة مستخدم سلسة وسهلة</li>
+                <li><i class="fas fa-check-circle"></i> تحميل سريع للصفحات</li>
+                <li><i class="fas fa-check-circle"></i> واجهة عصرية واحترافية بالألوان الحمراء والبيضاء</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h3><i class="fas fa-search"></i> سهولة البحث والتصفح</h3>
+            <ul class="features-list">
+                <li><i class="fas fa-check-circle"></i> نظام بحث متقدم حسب الماركة والموديل والسعر</li>
+                <li><i class="fas fa-check-circle"></i> فلترة ذكية للشاحنات المتاحة</li>
+                <li><i class="fas fa-check-circle"></i> عرض تفصيلي لكل شاحنة مع الصور والمواصفات</li>
+                <li><i class="fas fa-check-circle"></i> مقارنة بين الشاحنات بسهولة</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h3><i class="fas fa-calculator"></i> حاسبة التقسيط الذكية</h3>
+            <ul class="features-list">
+                <li><i class="fas fa-check-circle"></i> حساب الأقساط بشكل فوري ودقيق</li>
+                <li><i class="fas fa-check-circle"></i> اختيار فترة التقسيط المناسبة (حتى 5 سنوات)</li>
+                <li><i class="fas fa-check-circle"></i> عرض التفاصيل الكاملة للقسط الشهري</li>
+                <li><i class="fas fa-check-circle"></i> إمكانية إرسال الحساب مباشرة عبر واتساب</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h3><i class="fas fa-map-marked-alt"></i> عرض الفروع</h3>
+            <ul class="features-list">
+                <li><i class="fas fa-check-circle"></i> خريطة تفاعلية لجميع الفروع</li>
+                <li><i class="fas fa-check-circle"></i> معلومات تفصيلية عن كل فرع (العنوان - الهاتف - ساعات العمل)</li>
+                <li><i class="fas fa-check-circle"></i> إمكانية التنقل بين الفروع بسهولة</li>
+                <li><i class="fas fa-check-circle"></i> ربط مباشر مع Google Maps</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Detailed Sections -->
+    <section id="sections" class="section">
+        <h2 class="section-title">
+            <i class="fas fa-layer-group"></i>
+            الأقسام التفصيلية للموقع
+        </h2>
+
+        <div class="section-showcase">
+            <h4><i class="fas fa-home"></i> الصفحة الرئيسية</h4>
+            <ul>
+                <li>عرض أحدث الشاحنات المتاحة</li>
+                <li>إحصائيات المعرض (عدد العملاء - سنوات الخبرة)</li>
+                <li>روابط سريعة للأقسام المهمة</li>
+                <li>فيديوهات تعريفية عن المعرض</li>
+            </ul>
+        </div>
+
+        <div class="section-showcase">
+            <h4><i class="fas fa-info-circle"></i> صفحة عن المعرض</h4>
+            <ul>
+                <li>قصة المعرض وتاريخه</li>
+                <li>الرؤية والرسالة والقيم</li>
+                <li>لماذا تختار AS Auto</li>
+                <li>شهادات العملاء</li>
+            </ul>
+        </div>
+
+        <div class="section-showcase">
+            <h4><i class="fas fa-truck"></i> صفحة المخزون</h4>
+            <ul>
+                <li>عرض جميع الشاحنات المتاحة</li>
+                <li>فلترة حسب الماركة (إيسوزو - تويوتا - شيفروليه - GMC - نيسان)</li>
+                <li>تصنيف الشاحنات (جديد - مستعمل)</li>
+                <li>معلومات تفصيلية عن كل شاحنة (السعر - المواصفات - الصور)</li>
+            </ul>
+        </div>
+
+        <div class="section-showcase">
+            <h4><i class="fas fa-cogs"></i> صفحة الخدمات</h4>
+            <ul>
+                <li>بيع الشاحنات (جديد ومستعمل)</li>
+                <li>نظام التقسيط الميسر</li>
+                <li>المتابعة بعد البيع</li>
+                <li>الصيانة وقطع الغيار</li>
+            </ul>
+        </div>
+
+        <div class="section-showcase">
+            <h4><i class="fas fa-calculator"></i> حاسبة التقسيط</h4>
+            <ul>
+                <li>اختيار الشاحنة المطلوبة</li>
+                <li>تحديد قيمة المقدمة</li>
+                <li>اختيار فترة التقسيط</li>
+                <li>حساب فوري للقسط الشهري</li>
+                <li>إرسال النتيجة عبر واتساب</li>
+            </ul>
+        </div>
+
+        <div class="section-showcase">
+            <h4><i class="fas fa-map-marker-alt"></i> صفحة الفروع</h4>
+            <ul>
+                <li>فرع القليوبية (الكيلو 30 طريق مصر إسكندرية الزراعي)</li>
+                <li>فرع القاهرة (الطريق الدائري محطة المرج)</li>
+                <li>فرع كفر الشيخ (مركز الرياض)</li>
+                <li>خريطة تفاعلية لكل فرع</li>
+            </ul>
+        </div>
+
+        <div class="section-showcase">
+            <h4><i class="fas fa-comments"></i> صفحة اتصل بنا</h4>
+            <ul>
+                <li>نموذج اتصال مباشر</li>
+                <li>أرقام الهواتف (01276867414 - 01040260963)</li>
+                <li>البريد الإلكتروني</li>
+                <li>ساعات العمل</li>
+                <li>ربط مباشر مع واتساب</li>
+            </ul>
+        </div>
+
+        <div class="section-showcase">
+            <h4><i class="fas fa-video"></i> صفحة آراء العملاء</h4>
+            <ul>
+                <li>فيديوهات تسليم الشاحنات للعملاء</li>
+                <li>تفاصيل كل عملية تسليم (اسم العميل - السيارة - السعر)</li>
+                <li>آراء وتقييمات العملاء</li>
+                <li>تجارب حقيقية من عملاء حقيقيين</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section id="benefits" class="section">
+        <h2 class="section-title">
+            <i class="fas fa-chart-line"></i>
+            كيف سيسهل الموقع عملك؟
+        </h2>
+
+        <div class="content-box">
+            <h3><i class="fas fa-clock"></i> توفير الوقت والجهد</h3>
+            <ul class="features-list">
+                <li><i class="fas fa-check-circle"></i> العملاء يحصلون على المعلومات مباشرة دون الحاجة للاتصال</li>
+                <li><i class="fas fa-check-circle"></i> تقليل المكالمات الاستفسارية المتكررة</li>
+                <li><i class="fas fa-check-circle"></i> عرض المخزون متاح 24/7 دون تدخل بشري</li>
+                <li><i class="fas fa-check-circle"></i> حاسبة التقسيط توفر وقت الموظفين في الحسابات</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h3><i class="fas fa-users"></i> جذب عملاء جدد</h3>
+            <ul class="features-list">
+                <li><i class="fas fa-check-circle"></i> وجودك على الإنترنت يوسع نطاق وصولك</li>
+                <li><i class="fas fa-check-circle"></i> العملاء يبحثون عن الشاحنات على جوجل</li>
+                <li><i class="fas fa-check-circle"></i> الموقع يعمل كمندوب مبيعات على مدار الساعة</li>
+                <li><i class="fas fa-check-circle"></i> إمكانية الوصول لعملاء من محافظات أخرى</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h3><i class="fas fa-briefcase"></i> احترافية العمل</h3>
+            <ul class="features-list">
+                <li><i class="fas fa-check-circle"></i> وجود موقع إلكتروني يعطي انطباع احترافي عن المعرض</li>
+                <li><i class="fas fa-check-circle"></i> زيادة المصداقية والثقة لدى العملاء</li>
+                <li><i class="fas fa-check-circle"></i> عرض الشاحنات بشكل منظم وجذاب</li>
+                <li><i class="fas fa-check-circle"></i> سهولة مشاركة المعلومات مع العملاء</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h3><i class="fas fa-mobile-alt"></i> التواصل المباشر</h3>
+            <ul class="features-list">
+                <li><i class="fas fa-check-circle"></i> زر واتساب عائم للتواصل الفوري</li>
+                <li><i class="fas fa-check-circle"></i> نموذج اتصال يرسل البيانات مباشرة</li>
+                <li><i class="fas fa-check-circle"></i> ربط مباشر مع خرائط جوجل للوصول للفروع</li>
+                <li><i class="fas fa-check-circle"></i> إمكانية حجز موعد معاينة مباشرة</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h3><i class="fas fa-chart-bar"></i> إدارة أفضل</h3>
+            <ul class="features-list">
+                <li><i class="fas fa-check-circle"></i> معرفة الشاحنات الأكثر مشاهدة</li>
+                <li><i class="fas fa-check-circle"></i> تتبع استفسارات العملاء</li>
+                <li><i class="fas fa-check-circle"></i> سهولة تحديث المخزون</li>
+                <li><i class="fas fa-check-circle"></i> إمكانية إضافة عروض خاصة وتخفيضات</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+        <h2 class="section-title">
+            <i class="fas fa-question-circle"></i>
+            الأسئلة الشائعة
+        </h2>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>كم يستغرق تطوير الموقع؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                تم تطوير الموقع بالكامل في وقت قياسي مع الحفاظ على أعلى معايير الجودة. الموقع جاهز للاستخدام فوراً ويمكن تحديثه في أي وقت.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>هل يمكنني تحديث المخزون بنفسي؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                نعم، يمكنك إضافة وحذف وتعديل الشاحنات في المخزون بسهولة تامة. سنقوم بتدريبك على كيفية إدارة الموقع وتحديث المحتوى.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>هل الموقع متوافق مع الهواتف المحمولة؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                بالتأكيد! الموقع مصمم بتقنية Responsive Design مما يعني أنه يعمل بكفاءة على جميع الأجهزة (موبايل - تابلت - ديسكتوب) مع الحفاظ على نفس الجودة والوظائف.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>كيف يمكن للعملاء التواصل معنا عبر الموقع؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                المتوفر عدة طرق للتواصل:
+                <ul style="margin-top: 10px; padding-right: 20px;">
+                    <li>زر واتساب عائم متاح في جميع الصفحات</li>
+                    <li>نموذج اتصال يرسل البيانات مباشرة</li>
+                    <li>أرقام الهواتف ظاهرة في جميع الصفحات</li>
+                    <li>البريد الإلكتروني</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>هل الموقع آمن؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                نعم، الموقع مبني بأحدث تقنيات الأمان ويستخدم بروتوكول HTTPS لتشفير البيانات. كما تم اختباره جيداً للتأكد من خلوه من الثغرات الأمنية.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>هل يمكن إضافة ميزات جديدة لاحقاً؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                بالطبع! الموقع مصمم بطريقة مرنة تسمح بإضافة ميزات جديدة في أي وقت حسب احتياجاتك المتطورة.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>كيف سيظهر الموقع في محركات البحث؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                الموقع محسّن لمحركات البحث (SEO) مما يعني أنه سيظهر في نتائج البحث عند البحث عن شاحنات النقل في مصر. كما يمكن تحسين الظهور أكثر من خلال:
+                <ul style="margin-top: 10px; padding-right: 20px;">
+                    <li>إضافة محتوى جديد بانتظام</li>
+                    <li>تحديث المخزون باستمرار</li>
+                    <li>استخدام كلمات مفتاحية مناسبة</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>ما هي طرق الدفع المتاحة؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                يمكن الاتفاق على طريقة الدفع المناسبة. الموقع حالياً يعرض المعلومات ويسهل التواصل، ويمكن إضافة نظام دفع إلكتروني مستقبلاً إذا لزم الأمر.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="presentation-footer">
+        <h2>شكراً لثقتكم فينا</h2>
+        <p>نحن هنا لمساعدتكم في نجاح مشروعكم وتطويره</p>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>01276867414</span>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-whatsapp"></i>
+                <span>01276867414</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>el.shiekh.ali.auto@gmail.com</span>
+            </div>
+        </div>
+
+        <p style="margin-top: 40px; font-size: 1rem;">
+            © 2026 AS Auto - جميع الحقوق محفوظة
+        </p>
+    </footer>
+
+    <script>
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('ar-EG');
+
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Scroll to Top Function
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show/Hide Scroll to Top Button
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('active');
+            } else {
+                scrollToTopBtn.classList.remove('active');
+            }
+        });
+
+        // Toggle FAQ
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked FAQ if it wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all content boxes
+        document.querySelectorAll('.content-box, .section-showcase, .stat-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Print functionality
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'p') {
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>
